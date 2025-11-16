@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk - DITOZZ GALAXY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan styling dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0c0c2e 0%, #000000 100%);
+            padding: 20px;
+        }
+        
+        /* Container utama */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px 0;
+            animation: fadeIn 1s ease;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #6a5af9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Grid Produk */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .product-card:hover::before {
+            left: 100%;
+        }
+        
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(106, 90, 249, 0.5);
+            box-shadow: 0 20px 40px rgba(106, 90, 249, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .product-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #6a5af9;
+            text-shadow: 0 0 15px rgba(106, 90, 249, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover .product-icon {
+            transform: scale(1.2) rotate(10deg);
+            color: #fff;
+        }
+        
+        .product-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .product-description {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .product-features li {
+            padding: 8px 0;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #6a5af9;
+            font-weight: bold;
+        }
+        
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #6a5af9;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(106, 90, 249, 0.5);
+        }
+        
+        .product-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 30px;
+            background: linear-gradient(45deg, #6a5af9, #8b7aff);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(106, 90, 249, 0.3);
+            width: 100%;
+            text-align: center;
+        }
+        
+        .product-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(106, 90, 249, 0.5);
+            background: linear-gradient(45deg, #8b7aff, #6a5af9);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+            animation: fadeIn 1s ease 0.8s both;
+        }
+        
+        .footer-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 10px;
+        }
+        
+        /* Styling untuk bintang berjatuhan */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            from {
+                transform: translateY(-100px) translateX(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Efek partikel bintang diam */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-card {
+                padding: 25px 20px;
+            }
+            
+            .product-icon {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .product-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bintang Berjatuhan -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Partikel Bintang Diam -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Container Utama -->
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="https://c.top4top.io/p_3607jey771.jpg" alt="DITOZZ GALAXY" onerror="this.src='https://via.placeholder.com/120x120/000000/FFFFFF?text=DITOZZ'">
+            </div>
+            <h1 class="title">PRODUK KAMI</h1>
+            <p class="subtitle">Temukan berbagai layanan terbaik kami dengan kualitas premium dan harga terjangkau</p>
+        </div>
+        
+        <div class="products-grid">
+            <!-- Panel Pterodactyl -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3 class="product-title">Panel Pterodactyl</h3>
+                <p class="product-description">Panel kontrol server yang powerful dan mudah digunakan dengan fitur lengkap untuk manajemen server Anda.</p>
+                <ul class="product-features">
+                    <li>server Aktive 30day</li>
+                    <li>Resource monitoring real-time</li>
+                    <li>Backup otomatis</li>
+                    <li>Support multiple dervic</li>
+                </ul>
+                <div class="product-price">Mulai dari Rp 1.000/bulan</div>
+                <a href="https://listpanel.vercel.app/" class="product-btn" target="_blank">
+                    Pilih Ram Sekarang
+                </a>
+            </div>
+            
+            <!-- NOKOS ALL NEGARA -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3 class="product-title">NOKOS WHATSAPP ALL NEGARA</h3>
+                <p class="product-description">Layanan nomor kosong dari berbagai negara untuk verifikasi akun dan keperluan bisnis Anda.</p>
+                <ul class="product-features">
+                    <li>100+ negara tersedia</li>
+                    <li>Instant delivery</li>
+                    <li>Support semua platform</li>
+                    <li>Garansi replace</li>
+                </ul>
+                <div class="product-price">Mulai dari Rp 5.000</div>
+                <a href="https://listnokos-tan.vercel.app/" class="product-btn" target="_blank">
+                    Pilih Nokos Sekarang
+                </a>
+            </div>
+            
+            <!-- MURID ALL PILIH -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3 class="product-title">MURID ALL PILIH</h3>
+                <p class="product-description">Layanan premium untuk kebutuhan edukasi dengan akses ke berbagai platform belajar terbaik.</p>
+                <ul class="product-features">
+                    <li>Akses semua platform</li>
+                    <li>Update berkala</li>
+                    <li>Support 24/7</li>
+                    <li>Materi lengkap</li>
+                </ul>
+                <div class="product-price">Mulai dari Rp 10.00/Permanen</div>
+                <a href="https://muridalllist.vercel.app/" class="product-btn" target="_blank">
+                    Pilih Murid Sekarang
+                </a>
+            </div>
+            
+            <!-- JASA RINAME SCRIPT -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 class="product-title">JASA RINAME SCRIPT</h3>
+                <p class="product-description">Jasa rename dan custom script sesuai kebutuhan Anda dengan hasil yang rapi dan profesional.</p>
+                <ul class="product-features">
+                    <li>Custom script</li>
+                    <li>Fast response</li>
+                    <li>Revisi gratis</li>
+                    <li>Support berbagai bahasa</li>
+                </ul>
+                <div class="product-price">Mulai dari Rp 5.000</div>
+                <a href="https://wa.link/rvunct" class="product-btn" target="_blank">
+                    Pesan Sekarang
+                </a>
+            </div>
+            
+            <!-- JASA SEWA BOT WHATSAPP -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3 class="product-title">JASA SEWA BOT WHATSAPP</h3>
+                <p class="product-description">Sewa bot WhatsApp untuk otomasi bisnis, customer service, dan marketing dengan fitur lengkap.</p>
+                <ul class="product-features">
+                    <li>Auto reply</li>
+                    <li>Broadcast message</li>
+                    <li>Database management</li>
+                    <li>24/7 online</li>
+                </ul>
+                <div class="product-price">Mulai dari Rp 15.000/bulan</div>
+                <a href="https://sewabot-puce.vercel.app/" class="product-btn" target="_blank">
+                    Pilih Bot Sekarang
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p class="footer-text">DITOZZ GALAXY &copy; 2023 - All Products</p>
+            <p class="footer-text">Garansi 100% aman dan terpercaya</p>
+        </div>
+    </div>
+    
+    <script>
+        // Fungsi untuk membuat bintang berjatuhan
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Ukuran acak untuk bintang
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Posisi acak untuk bintang
+                star.style.left = `${Math.random() * 100}vw`;
+                
+                // Animasi dengan durasi acak
+                const duration = Math.random() * 4 + 2;
+                const delay = Math.random() * 5;
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${delay}s`;
+                
+                // Warna putih untuk semua bintang
+                star.style.backgroundColor = '#ffffff';
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Fungsi untuk membuat bintang diam yang berkedip
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 150;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Posisi acak untuk partikel
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                // Animasi dengan durasi acak
+                const duration = Math.random() * 5 + 3;
+                const delay = Math.random() * 5;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                // Ukuran acak untuk partikel
+                const size = Math.random() * 2 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Warna putih untuk semua partikel
+                particle.style.backgroundColor = '#ffffff';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('load', function() {
+            createStars();
+            createParticles();
+        });
+    </script>
+</body>
+</html>
